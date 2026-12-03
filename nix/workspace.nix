@@ -44,7 +44,7 @@ pkgs.stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) src missingHashes;
 
     # after a change of yarn.lock: the hash nix says it got
-    hash = "sha256-VLIsHykQtsz5ddM2Yci0yJlPIBS5Eqq8Vn/CrkUqxcE=";
+    hash = "sha256-UazTMCOtInuSq6PHM8EyDqZCPNjbTVf/bPPFptrqyBU=";
   };
 
   nativeBuildInputs = [

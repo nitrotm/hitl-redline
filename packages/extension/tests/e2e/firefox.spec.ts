@@ -28,7 +28,11 @@ test.beforeAll(async () => {
   if (process.env.FIREFOX_PATH) options.setBinary(process.env.FIREFOX_PATH)
   const geckodriver = execFileSync('which', ['geckodriver'], { encoding: 'utf8' }).trim()
   const home = await mkdtemp(join(tmpdir(), 'redline-e2e-firefox-home-'))
-  const service = new firefox.ServiceBuilder(geckodriver).setEnvironment({ ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, '.config') })
+  // Since Firefox 161, WebDriver navigates only to http(s), file and blob URLs without system access:
+  // the sidebar's moz-extension:// page needs it.
+  const service = new firefox.ServiceBuilder(geckodriver)
+    .addArguments('--allow-system-access')
+    .setEnvironment({ ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, '.config') })
   driver = await new Builder().forBrowser('firefox').setFirefoxOptions(options).setFirefoxService(service).build()
 
   await (driver as firefox.Driver).installAddon(join(EXTENSION, 'firefox-mv2'), true)

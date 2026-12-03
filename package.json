@@ -2,7 +2,7 @@
   "name": "hitl-redline",
   "private": true,
   "type": "module",
-  "packageManager": "yarn@4.14.1",
+  "packageManager": "yarn@4.19.0",
   "workspaces": [
     "packages/*"
   ],
